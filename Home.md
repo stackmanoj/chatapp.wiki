@@ -28,23 +28,13 @@ Two types of transport:
 **ii) Ajax long polling:** Long polling does not create a persistent connection, but instead polls the server with a request that stays open until the server responds, at which point the connection closes, and a new connection is requested immediately. 
 
 ##  Transport selection
-
-i) If the browser is Internet Explorer 8 or earlier, Long Polling is used.
-
-ii) If the SignalR endpoint is not in the same domain as the hosting page, then WebSocket will be used if the following criteria are met:
-
-    a)The client supports CORS (Cross-Origin Resource Sharing).
-
-    b)The client supports WebSocket.
-
-    c)The server supports WebSocket.
-
-iii)If any of these criteria are not met, Long Polling will be used.
-
-iv)If JSONP is not configured and the connection is not cross-domain, WebSocket will be used if both the client and server support it.
-
-v)If either the client or server do not support WebSocket, Server Sent Events is used if it is available.
-
-vi)If Server Sent Events is not available, Forever Frame is attempted.
-
-vii)If Forever Frame fails, Long Polling is used.
+1. If the browser is Internet Explorer 8 or earlier, Long Polling is used.
+2. If the SignalR endpoint is not in the same domain as the hosting page, then WebSocket will be used if the following criteria are met:
+    * The client supports CORS (Cross-Origin Resource Sharing).
+    * The client supports WebSocket.
+    * The server supports WebSocket.
+3. If any of these criteria are not met, Long Polling will be used.
+4. If JSONP is not configured and the connection is not cross-domain, WebSocket will be used if both the client and server support it.
+5. If either the client or server do not support WebSocket, Server Sent Events is used if it is available.
+6. If Server Sent Events is not available, Forever Frame is attempted.
+7. If Forever Frame fails, Long Polling is used.
